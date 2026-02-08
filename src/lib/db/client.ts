@@ -3,11 +3,15 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import { databaseConfig } from "./config";
 
-// Import your schemas here as you create them
-// import * as authSchema from "@/lib/auth/schema";
+// Import all schemas
+import * as usersSchema from "@/lib/users/schema";
+import * as productsSchema from "@/lib/products/schema";
+import * as ordersSchema from "@/lib/orders/schema";
 
 const schema = {
-  // ...authSchema,
+  ...usersSchema,
+  ...productsSchema,
+  ...ordersSchema,
 };
 
 const pool = new Pool({
